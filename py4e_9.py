@@ -81,3 +81,50 @@ print (counts)
 
 # 4. 텍스트에서 단어 수 세기
 # 4.(1) 카운팅 패턴
+counts = dict () # counts 라는 딕셔너리 생성 
+print ('Enter a line of text')
+line = input ('') # 문장을 입력 받음
+words = line.split() # 문자열을 구획 문자 기준에 맞춰 쪼갬 > words 리스트 생성
+print ('Words:',words)
+print ('Counting...')
+for word in words : 
+    counts[word]=counts.get(word,0)+1 # words 리스트에서 가져온 변수를 하나씩 dictionary 에 할당 + get() 메소드롤 기본값 0 부여, Traceback 방지
+print ('Counts', counts)
+
+# 5. 유한 루프와 딕셔너리
+counts = {'chuck' : 1, 'fred': 42, 'jan':100 }
+# for문으로 딕셔너리 모든 원소 순회 가능. 모든 키를 거치며 값을 찾음
+for key in counts :
+    print (key, counts[key])
+
+# 6. 키와 값 목록 검색 > 출력
+jjj = {'chuck' : 1, 'fred': 42, 'jan':100 }
+print (list(jjj))
+print (jjj.keys())
+print (jjj.values())
+print (jjj.items()) # 튜플 형태로 출력 
+
+# 7. 두 개의 반복 변수
+for aaa, bbb in jjj.items() :
+    print (aaa, bbb)
+# 2개의 반복 변수로 키 - 값 쌍을 반복해서 다룸
+# 첫번째 변수는 key, 두번째 변수는 value에 대응
+
+(1)
+name = input ('Enter file:')
+handle = open (name)
+
+counts = dict()
+for line in handle :
+    words = line.split()
+    for word in words :
+        counts[word]=counts.get(word,0)+1
+(2)
+bigcount = None
+bigword = None
+for word, count in counts.items():
+    if bigcount is None or count > bigcount:
+        bigword = word
+        bigcount = count
+print (bigword, bigcount)
+
